@@ -1,0 +1,21 @@
+name: check
+on:
+  pull_request:
+  merge_group:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print head SHA
+        run: |
+          echo "event=${{ github.event_name }}"
+          echo "github.sha=${{ github.sha }}"
+          echo "pr_head_sha=${{ github.event.pull_request.head.sha }}"
+          echo "merge_group_head_sha=${{ github.event.merge_group.head_sha }}"
+      - name: Sleep
+        env:
+          PROBE_SLEEP: ${{ vars.PROBE_SLEEP || '90' }}
+        run: |
+          echo "sleeping ${PROBE_SLEEP}s"
+          sleep "${PROBE_SLEEP}"
+      - run: echo ok
